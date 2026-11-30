@@ -61,10 +61,11 @@ dynamic_title = true
 opacity = 1.0
 startup_mode = "Maximized"
 
-# Shift+Enter as its own key: CSI 13;2u, the CSI u encoding. Without this it
-# is a bare CR, the same as Enter, so no program can tell the two apart (Claude
-# Code submits on Shift+Enter, see keybindings.json). tmux parses it and passes a
-# real Shift+Enter only to programs that ask for extended keys (extended-keys
+# Shift+Enter and Ctrl+Enter as their own keys: CSI 13;2u and CSI 13;5u, the
+# CSI u encoding. Without this they are a bare CR, the same as Enter, so no
+# program can tell them apart (Claude Code submits on Ctrl+Enter, see
+# keybindings.json; fish inserts a newline on Shift+Enter). tmux parses them and
+# passes the real key only to programs that ask for extended keys (extended-keys
 # in ~/.tmux.conf); everything else still gets a plain Enter.
 # Not Alacritty's kitty keyboard mode, which would do this natively: it also
 # sends Esc as CSI 27u, which tmux 3.7 does not parse, and Esc breaks.
@@ -72,3 +73,8 @@ startup_mode = "Maximized"
 key = "Return"
 mods = "Shift"
 chars = "\u001B[13;2u"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Control"
+chars = "\u001B[13;5u"

@@ -85,7 +85,7 @@ git config core.hooksPath .githooks
 | `nvim/` | Neovim — Lazy.nvim, LSP, Telescope, Treesitter, blink.cmp, render-markdown, gitsigns + Diffview |
 | `tmux/` | Tmux — TPM, nord-tmux, tmux-resurrect |
 | `fish/` | Fish shell — vi-mode, fzf, Oh-My-Fish |
-| `alacritty/` | Alacritty — JetBrainsMono Nerd Font, tokyonight; Shift+Enter шлёт собственную последовательность `CSI 13;2u`, а tmux (`extended-keys on`) передаёт её программам, которые её просят: Claude Code по ней отправляет сообщение (а Enter переносит строку — `claude/.claude/keybindings.json`), fish переносит строку, остальные получают обычный Enter |
+| `alacritty/` | Alacritty — JetBrainsMono Nerd Font, tokyonight; Shift+Enter и Ctrl+Enter шлют собственные последовательности `CSI 13;2u` и `CSI 13;5u`, а tmux (`extended-keys on`) передаёт их программам, которые их просят: Claude Code по Ctrl+Enter отправляет сообщение (а Enter и Shift+Enter переносят строку — `claude/.claude/keybindings.json`), fish по Shift+Enter переносит строку, остальные получают обычный Enter |
 | `lazygit/` | Lazygit — кастомные команды |
 | `lf/` | lf — файловый менеджер |
 | `gdb/` | GDB — Qt5/STL printers, GDB Dashboard |
